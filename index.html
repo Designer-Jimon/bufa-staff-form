@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUFA INVESTMENT CO LTD — Staff Data Information</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep: #060E1E;
+    --navy: #0B1B33;
+    --navy-light: #123058;
+    --blue: #2563EB;
+    --blue-bright: #4F8CFF;
+    --gold: #CDA349;
+    --gold-soft: #E7CE8C;
+    --white: #FFFFFF;
+    --ink: #0F172A;
+    --muted: #94A3B8;
+    --glass: rgba(255,255,255,0.06);
+    --glass-border: rgba(255,255,255,0.14);
+    --error: #F87171;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+  }
+
+  body {
+    position: relative;
+    overflow-x: hidden;
+    background: var(--navy-deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  /* ---------- Animated premium background ---------- */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      radial-gradient(1100px 750px at 12% 15%, rgba(37,99,235,0.30), transparent 60%),
+      radial-gradient(900px 700px at 88% 85%, rgba(205,163,73,0.16), transparent 60%),
+      radial-gradient(1000px 900px at 50% 50%, rgba(18,48,88,0.55), transparent 70%),
+      linear-gradient(160deg, #050C1A 0%, #0B1B33 45%, #0F2A4D 100%);
+    background-size: 200% 200%, 200% 200%, 200% 200%, 100% 100%;
+    animation: drift 26s ease-in-out infinite;
+  }
+
+  @keyframes drift {
+    0%   { background-position: 0% 0%, 100% 100%, 50% 50%, 0 0; }
+    50%  { background-position: 100% 50%, 0% 20%, 30% 70%, 0 0; }
+    100% { background-position: 0% 0%, 100% 100%, 50% 50%, 0 0; }
+  }
+
+  /* floating gold particles — ambient motion */
+  .particles { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .particle {
+    position: absolute;
+    bottom: -40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(231,206,140,0.9), rgba(231,206,140,0.05));
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) translateX(0); opacity: 0; }
+    10%  { opacity: 0.55; }
+    90%  { opacity: 0.35; }
+    100% { transform: translateY(-115vh) translateX(20px); opacity: 0; }
+  }
+
+  /* faint rising trend-line */
+  .trendline { position: fixed; inset: 0; z-index: 0; opacity: 0.14; pointer-events: none; }
+  .trendline svg { width: 100%; height: 100%; }
+  .trendline path {
+    stroke: var(--gold-soft);
+    stroke-width: 2;
+    fill: none;
+    stroke-dasharray: 6 10;
+    animation: flow 7s linear infinite;
+  }
+  @keyframes flow { to { stroke-dashoffset: -160; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg, .trendline path, .particle { animation: none !important; }
+  }
+
+  /* ---------- Card (frosted glass, premium) ---------- */
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 640px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 22px;
+    box-shadow: 0 30px 70px -25px rgba(0,0,0,0.55);
+    overflow: hidden;
+    animation: rise-in 0.75s cubic-bezier(0.16,1,0.3,1);
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold-soft), var(--blue-bright), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 5s linear infinite;
+  }
+
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  @keyframes rise-in {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card-header {
+    padding: 44px 44px 26px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+
+  .logo-wrap {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--gold-soft);
+    animation: pulse 2.6s ease-out infinite;
+  }
+  .logo-ring.delay { animation-delay: 1.3s; border-color: var(--blue-bright); }
+
+  @keyframes pulse {
+    0%   { transform: scale(0.7); opacity: 0.9; }
+    80%  { transform: scale(1.4); opacity: 0; }
+    100% { transform: scale(1.4); opacity: 0; }
+  }
+
+  .logo-letter {
+    position: relative;
+    z-index: 1;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 44px;
+    color: #000;
+    background: linear-gradient(145deg, #FFFFFF, #E9E9E9);
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  }
+
+  .company-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    color: var(--gold-soft);
+    margin: 0 0 6px;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+  }
+
+  .form-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 23px;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin: 6px 0 0;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+  }
+
+  .form-subtitle {
+    font-size: 13px;
+    color: #E5EAF2;
+    margin-top: 8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  }
+
+  /* ---------- Form body ---------- */
+  form { padding: 34px 44px 42px; }
+
+  .section { margin-bottom: 30px; }
+
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(231,206,140,0.4), transparent);
+  }
+
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #F1F4FA;
+    margin-bottom: 7px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.75);
+  }
+
+  /* Only the actual fillable fields are solid/opaque, everything else stays see-through */
+  input, textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid rgba(15,23,42,0.08);
+    border-radius: 11px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    background: #FFFFFF;
+    box-shadow: 0 8px 20px -8px rgba(0,0,0,0.35);
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input::placeholder, textarea::placeholder { color: #9AA5B5; }
+
+  textarea { resize: vertical; min-height: 64px; }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue-bright);
+    box-shadow: 0 0 0 4px rgba(79,140,255,0.28), 0 8px 20px -8px rgba(0,0,0,0.35);
+  }
+
+  input.invalid, textarea.invalid {
+    border-color: var(--error);
+    box-shadow: 0 0 0 4px rgba(248,113,113,0.18), 0 8px 20px -8px rgba(0,0,0,0.35);
+  }
+
+  .error-msg {
+    display: none;
+    font-size: 12px;
+    color: #FFD1D1;
+    margin-top: 6px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  }
+  .field.has-error .error-msg { display: block; }
+
+  .submit-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 16px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--gold-soft) 0%, var(--gold) 100%);
+    color: #14203A;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    box-shadow: 0 12px 28px -8px rgba(205,163,73,0.55);
+  }
+
+  .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 16px 34px -8px rgba(205,163,73,0.7); }
+  .submit-btn:active { transform: translateY(0); }
+  .submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .status-note {
+    text-align: center;
+    font-size: 12.5px;
+    color: #E5EAF2;
+    margin-top: 16px;
+    min-height: 16px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  }
+
+  /* ---------- Thank you screen ---------- */
+  .thanks { display: none; padding: 70px 44px 60px; text-align: center; }
+  .thanks.visible { display: block; animation: rise-in 0.6s cubic-bezier(0.16,1,0.3,1); }
+
+  .emoji { font-size: 66px; display: inline-block; animation: bounceIn 0.7s cubic-bezier(0.34,1.56,0.64,1); }
+  @keyframes bounceIn {
+    0% { transform: scale(0); opacity: 0; }
+    60% { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+
+  .thanks h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 25px;
+    color: var(--white);
+    margin: 22px 0 10px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+  }
+
+  .thanks p {
+    color: #E5EAF2;
+    font-size: 14.5px;
+    line-height: 1.65;
+    max-width: 380px;
+    margin: 0 auto;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  }
+
+  /* ---------- Responsive: tablet ---------- */
+  @media (max-width: 768px) {
+    .card { max-width: 92vw; }
+    .card-header { padding: 38px 34px 24px; }
+    form { padding: 30px 34px 36px; }
+    .thanks { padding: 56px 34px 48px; }
+  }
+
+  /* ---------- Responsive: mobile ---------- */
+  @media (max-width: 480px) {
+    body { padding: 20px 12px; }
+    .card { border-radius: 18px; }
+    .card-header { padding: 30px 22px 20px; }
+    .logo-wrap { width: 76px; height: 76px; }
+    .logo-letter { width: 58px; height: 58px; font-size: 38px; }
+    .company-name { font-size: 12px; letter-spacing: 0.1em; }
+    .form-title { font-size: 19px; }
+    form { padding: 24px 22px 30px; }
+    .section { margin-bottom: 24px; }
+    input, textarea { padding: 12px 13px; font-size: 16px; } /* 16px prevents iOS zoom-on-focus */
+    .submit-btn { padding: 15px; font-size: 13.5px; }
+    .thanks { padding: 46px 22px 40px; }
+    .emoji { font-size: 56px; }
+    .thanks h2 { font-size: 21px; }
+  }
+
+  @media (max-width: 360px) {
+    .card-header { padding: 26px 18px 18px; }
+    form { padding: 20px 18px 26px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bg"></div>
+  <div class="particles" id="particles"></div>
+  <div class="trendline">
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <path d="M0,520 L120,470 L220,500 L340,380 L460,420 L580,280 L700,320 L820,180 L900,220 L1000,120" />
+    </svg>
+  </div>
+
+  <div class="card">
+
+    <div class="card-header">
+      <div class="logo-wrap">
+        <div class="logo-ring"></div>
+        <div class="logo-ring delay"></div>
+        <div class="logo-letter">B</div>
+      </div>
+      <p class="company-name">BUFA INVESTMENT CO LTD</p>
+      <h1 class="form-title">STAFF DATA INFORMATION</h1>
+      <p class="form-subtitle">Please complete every field below to submit your record.</p>
+    </div>
+
+    <form id="staffForm" novalidate>
+
+      <div class="section">
+        <div class="section-label">Staff Information</div>
+
+        <div class="field" data-field="staffName">
+          <label for="staffName">Full Name</label>
+          <input type="text" id="staffName" name="staffName" autocomplete="name">
+          <div class="error-msg">Please enter the staff member's full name.</div>
+        </div>
+
+        <div class="field" data-field="staffPhone">
+          <label for="staffPhone">Phone Number</label>
+          <input type="tel" id="staffPhone" name="staffPhone" autocomplete="tel" placeholder="e.g. 08012345678">
+          <div class="error-msg">Please enter a valid phone number.</div>
+        </div>
+
+        <div class="field" data-field="staffAddress">
+          <label for="staffAddress">Address</label>
+          <textarea id="staffAddress" name="staffAddress"></textarea>
+          <div class="error-msg">Please enter an address.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Next of Kin Information</div>
+
+        <div class="field" data-field="kinName">
+          <label for="kinName">Full Name</label>
+          <input type="text" id="kinName" name="kinName" autocomplete="off">
+          <div class="error-msg">Please enter the next of kin's full name.</div>
+        </div>
+
+        <div class="field" data-field="kinPhone">
+          <label for="kinPhone">Phone Number</label>
+          <input type="tel" id="kinPhone" name="kinPhone" placeholder="e.g. 08012345678">
+          <div class="error-msg">Please enter a valid phone number.</div>
+        </div>
+
+        <div class="field" data-field="kinAddress">
+          <label for="kinAddress">Address</label>
+          <textarea id="kinAddress" name="kinAddress"></textarea>
+          <div class="error-msg">Please enter an address.</div>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">Submit Staff Record</button>
+      <div class="status-note" id="statusNote"></div>
+    </form>
+
+    <div class="thanks" id="thanksScreen">
+      <span class="emoji">😊</span>
+      <h2>Thank you!</h2>
+      <p>Your staff record has been submitted successfully to BUFA INVESTMENT CO LTD. We appreciate you taking the time to complete this form.</p>
+    </div>
+
+  </div>
+
+<script>
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAcYsTxCD0FRLSS1-t1VkwfVD4aoK2num41qWXRdQomi_5OuXxHPDxQyl2kGdotDU/exec";
+
+  // Generate floating gold particles for ambient motion
+  (function initParticles() {
+    const container = document.getElementById('particles');
+    const count = window.innerWidth < 480 ? 12 : 22;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 6 + 3;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (Math.random() * 12 + 14) + 's';
+      p.style.animationDelay = (Math.random() * 14) + 's';
+      container.appendChild(p);
+    }
+  })();
+
+  const form = document.getElementById('staffForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const statusNote = document.getElementById('statusNote');
+  const thanksScreen = document.getElementById('thanksScreen');
+
+  const phonePattern = /^[+]?[\d\s-]{7,15}$/;
+
+  const validators = {
+    staffName: v => v.trim().length > 1,
+    staffPhone: v => phonePattern.test(v.trim()),
+    staffAddress: v => v.trim().length > 3,
+    kinName: v => v.trim().length > 1,
+    kinPhone: v => phonePattern.test(v.trim()),
+    kinAddress: v => v.trim().length > 3,
+  };
+
+  function validateField(name) {
+    const input = form.elements[name];
+    const fieldEl = form.querySelector(`[data-field="${name}"]`);
+    const isValid = validators[name](input.value);
+    fieldEl.classList.toggle('has-error', !isValid);
+    input.classList.toggle('invalid', !isValid);
+    return isValid;
+  }
+
+  function validateAll() {
+    return Object.keys(validators).map(validateField).every(Boolean);
+  }
+
+  Object.keys(validators).forEach(name => {
+    form.elements[name].addEventListener('blur', () => validateField(name));
+    form.elements[name].addEventListener('input', () => {
+      const fieldEl = form.querySelector(`[data-field="${name}"]`);
+      if (fieldEl.classList.contains('has-error')) validateField(name);
+    });
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    if (!validateAll()) {
+      statusNote.textContent = 'Please fix the highlighted fields before submitting.';
+      return;
+    }
+
+    const payload = {
+      staffName: form.staffName.value.trim(),
+      staffPhone: form.staffPhone.value.trim(),
+      staffAddress: form.staffAddress.value.trim(),
+      kinName: form.kinName.value.trim(),
+      kinPhone: form.kinPhone.value.trim(),
+      kinAddress: form.kinAddress.value.trim(),
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting...';
+    statusNote.textContent = '';
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      form.style.display = 'none';
+      document.querySelector('.card-header').style.display = 'none';
+      thanksScreen.classList.add('visible');
+
+    } catch (err) {
+      statusNote.textContent = 'Something went wrong. Please check your connection and try again.';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit Staff Record';
+    }
+  });
+</script>
+
+</body>
+</html>

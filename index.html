@@ -417,6 +417,12 @@
           <textarea id="staffAddress" name="staffAddress"></textarea>
           <div class="error-msg">Please enter an address.</div>
         </div>
+
+        <div class="field" data-field="staffOccupation">
+          <label for="staffOccupation">What do you do? (Job Role / Occupation)</label>
+          <input type="text" id="staffOccupation" name="staffOccupation" placeholder="e.g. Accountant, Driver, Sales Officer">
+          <div class="error-msg">Please describe what you do.</div>
+        </div>
       </div>
 
       <div class="section">
@@ -484,6 +490,7 @@
     staffName: v => v.trim().length > 1,
     staffPhone: v => phonePattern.test(v.trim()),
     staffAddress: v => v.trim().length > 3,
+    staffOccupation: v => v.trim().length > 1,
     kinName: v => v.trim().length > 1,
     kinPhone: v => phonePattern.test(v.trim()),
     kinAddress: v => v.trim().length > 3,
@@ -522,6 +529,7 @@
       staffName: form.staffName.value.trim(),
       staffPhone: form.staffPhone.value.trim(),
       staffAddress: form.staffAddress.value.trim(),
+      staffOccupation: form.staffOccupation.value.trim(),
       kinName: form.kinName.value.trim(),
       kinPhone: form.kinPhone.value.trim(),
       kinAddress: form.kinAddress.value.trim(),

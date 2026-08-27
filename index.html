@@ -43,7 +43,6 @@
     padding: 32px 16px;
   }
 
-  /* ---------- Animated premium background ---------- */
   .bg {
     position: fixed;
     inset: 0;
@@ -63,7 +62,6 @@
     100% { background-position: 0% 0%, 100% 100%, 50% 50%, 0 0; }
   }
 
-  /* floating gold particles — ambient motion */
   .particles { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
   .particle {
     position: absolute;
@@ -79,7 +77,6 @@
     100% { transform: translateY(-115vh) translateX(20px); opacity: 0; }
   }
 
-  /* faint rising trend-line */
   .trendline { position: fixed; inset: 0; z-index: 0; opacity: 0.14; pointer-events: none; }
   .trendline svg { width: 100%; height: 100%; }
   .trendline path {
@@ -95,7 +92,6 @@
     .bg, .trendline path, .particle { animation: none !important; }
   }
 
-  /* ---------- Card (frosted glass, premium) ---------- */
   .card {
     position: relative;
     z-index: 1;
@@ -202,7 +198,6 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.7);
   }
 
-  /* ---------- Form body ---------- */
   form { padding: 34px 44px 42px; }
 
   .section { margin-bottom: 30px; }
@@ -229,6 +224,12 @@
 
   .field { margin-bottom: 18px; }
 
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
   label {
     display: block;
     font-size: 13px;
@@ -238,8 +239,7 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.75);
   }
 
-  /* Only the actual fillable fields are solid/opaque, everything else stays see-through */
-  input, textarea {
+  input, textarea, select {
     width: 100%;
     padding: 13px 15px;
     border: 1.5px solid rgba(15,23,42,0.08);
@@ -252,17 +252,26 @@
     transition: border-color 0.15s, box-shadow 0.15s;
   }
 
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8'><path d='M1 1l6 6 6-6' stroke='%23334155' stroke-width='2' fill='none' fill-rule='evenodd'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    padding-right: 38px;
+  }
+
   input::placeholder, textarea::placeholder { color: #9AA5B5; }
 
   textarea { resize: vertical; min-height: 64px; }
 
-  input:focus, textarea:focus {
+  input:focus, textarea:focus, select:focus {
     outline: none;
     border-color: var(--blue-bright);
     box-shadow: 0 0 0 4px rgba(79,140,255,0.28), 0 8px 20px -8px rgba(0,0,0,0.35);
   }
 
-  input.invalid, textarea.invalid {
+  input.invalid, textarea.invalid, select.invalid {
     border-color: var(--error);
     box-shadow: 0 0 0 4px rgba(248,113,113,0.18), 0 8px 20px -8px rgba(0,0,0,0.35);
   }
@@ -311,7 +320,6 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.7);
   }
 
-  /* ---------- Thank you screen ---------- */
   .thanks { display: none; padding: 70px 44px 60px; text-align: center; }
   .thanks.visible { display: block; animation: rise-in 0.6s cubic-bezier(0.16,1,0.3,1); }
 
@@ -340,7 +348,6 @@
     text-shadow: 0 2px 8px rgba(0,0,0,0.7);
   }
 
-  /* ---------- Responsive: tablet ---------- */
   @media (max-width: 768px) {
     .card { max-width: 92vw; }
     .card-header { padding: 38px 34px 24px; }
@@ -348,7 +355,6 @@
     .thanks { padding: 56px 34px 48px; }
   }
 
-  /* ---------- Responsive: mobile ---------- */
   @media (max-width: 480px) {
     body { padding: 20px 12px; }
     .card { border-radius: 18px; }
@@ -359,7 +365,8 @@
     .form-title { font-size: 19px; }
     form { padding: 24px 22px 30px; }
     .section { margin-bottom: 24px; }
-    input, textarea { padding: 12px 13px; font-size: 16px; } /* 16px prevents iOS zoom-on-focus */
+    .row-2 { grid-template-columns: 1fr; gap: 0; }
+    input, textarea, select { padding: 12px 13px; font-size: 16px; }
     .submit-btn { padding: 15px; font-size: 13.5px; }
     .thanks { padding: 46px 22px 40px; }
     .emoji { font-size: 56px; }
@@ -398,10 +405,10 @@
     <form id="staffForm" novalidate>
 
       <div class="section">
-        <div class="section-label">Staff Information</div>
+        <div class="section-label">Personal Information</div>
 
         <div class="field" data-field="staffName">
-          <label for="staffName">Full Name</label>
+          <label for="staffName">Name</label>
           <input type="text" id="staffName" name="staffName" autocomplete="name">
           <div class="error-msg">Please enter the staff member's full name.</div>
         </div>
@@ -413,20 +420,83 @@
         </div>
 
         <div class="field" data-field="staffAddress">
-          <label for="staffAddress">Address</label>
+          <label for="staffAddress">Residential Address</label>
           <textarea id="staffAddress" name="staffAddress"></textarea>
           <div class="error-msg">Please enter an address.</div>
         </div>
 
-        <div class="field" data-field="staffOccupation">
-          <label for="staffOccupation">What do you do? (Job Role / Occupation)</label>
-          <input type="text" id="staffOccupation" name="staffOccupation" placeholder="e.g. Accountant, Driver, Sales Officer">
-          <div class="error-msg">Please describe what you do.</div>
+        <div class="row-2">
+          <div class="field" data-field="dateOfBirth">
+            <label for="dateOfBirth">Date of Birth</label>
+            <input type="date" id="dateOfBirth" name="dateOfBirth">
+            <div class="error-msg">Please enter a date of birth.</div>
+          </div>
+
+          <div class="field" data-field="gender">
+            <label for="gender">Gender</label>
+            <select id="gender" name="gender">
+              <option value="" disabled selected>Select</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+            <div class="error-msg">Please select a gender.</div>
+          </div>
+        </div>
+
+        <div class="field" data-field="maritalStatus">
+          <label for="maritalStatus">Marital Status</label>
+          <select id="maritalStatus" name="maritalStatus">
+            <option value="" disabled selected>Select</option>
+            <option value="Single">Single</option>
+            <option value="Married">Married</option>
+            <option value="Divorced">Divorced</option>
+            <option value="Widowed">Widowed</option>
+          </select>
+          <div class="error-msg">Please select a marital status.</div>
         </div>
       </div>
 
       <div class="section">
-        <div class="section-label">Next of Kin Information</div>
+        <div class="section-label">Employment Information</div>
+
+        <div class="field" data-field="jobTitle">
+          <label for="jobTitle">Job Title/Role</label>
+          <input type="text" id="jobTitle" name="jobTitle" placeholder="e.g. Accountant, Driver, Sales Officer">
+          <div class="error-msg">Please enter a job title/role.</div>
+        </div>
+
+        <div class="row-2">
+          <div class="field" data-field="employmentDate">
+            <label for="employmentDate">Date/Year of Employment</label>
+            <input type="text" id="employmentDate" name="employmentDate" placeholder="e.g. 2023 or 03/2023">
+            <div class="error-msg">Please enter date/year of employment.</div>
+          </div>
+
+          <div class="field" data-field="branchLocation">
+            <label for="branchLocation">Location/Branch</label>
+            <select id="branchLocation" name="branchLocation">
+              <option value="" disabled selected>Select branch</option>
+              <option value="MAIN OFFICE">MAIN OFFICE</option>
+              <option value="DEMAND CENTER">DEMAND CENTER</option>
+              <option value="LSP">LSP</option>
+            </select>
+            <div class="error-msg">Please select a branch.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Qualifications</div>
+
+        <div class="field" data-field="highestQualification">
+          <label for="highestQualification">Highest Qualification</label>
+          <input type="text" id="highestQualification" name="highestQualification" placeholder="e.g. B.Sc, HND, SSCE">
+          <div class="error-msg">Please enter highest qualification.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Next-of-Kin Information</div>
 
         <div class="field" data-field="kinName">
           <label for="kinName">Full Name</label>
@@ -434,16 +504,60 @@
           <div class="error-msg">Please enter the next of kin's full name.</div>
         </div>
 
-        <div class="field" data-field="kinPhone">
-          <label for="kinPhone">Phone Number</label>
-          <input type="tel" id="kinPhone" name="kinPhone" placeholder="e.g. 08012345678">
-          <div class="error-msg">Please enter a valid phone number.</div>
+        <div class="row-2">
+          <div class="field" data-field="kinPhone">
+            <label for="kinPhone">Phone Number</label>
+            <input type="tel" id="kinPhone" name="kinPhone" placeholder="e.g. 08012345678">
+            <div class="error-msg">Please enter a valid phone number.</div>
+          </div>
+
+          <div class="field" data-field="kinRelationship">
+            <label for="kinRelationship">Relationship to Next-of-Kin</label>
+            <input type="text" id="kinRelationship" name="kinRelationship" placeholder="e.g. Spouse, Sibling, Parent">
+            <div class="error-msg">Please enter the relationship.</div>
+          </div>
         </div>
 
         <div class="field" data-field="kinAddress">
-          <label for="kinAddress">Address</label>
+          <label for="kinAddress">Residential Address</label>
           <textarea id="kinAddress" name="kinAddress"></textarea>
           <div class="error-msg">Please enter an address.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Guarantor Information</div>
+
+        <div class="field" data-field="guarantorName">
+          <label for="guarantorName">Full Name</label>
+          <input type="text" id="guarantorName" name="guarantorName" autocomplete="off">
+          <div class="error-msg">Please enter the guarantor's full name.</div>
+        </div>
+
+        <div class="row-2">
+          <div class="field" data-field="guarantorPhone">
+            <label for="guarantorPhone">Phone Number</label>
+            <input type="tel" id="guarantorPhone" name="guarantorPhone" placeholder="e.g. 08012345678">
+            <div class="error-msg">Please enter a valid phone number.</div>
+          </div>
+
+          <div class="field" data-field="guarantorOccupation">
+            <label for="guarantorOccupation">Occupation</label>
+            <input type="text" id="guarantorOccupation" name="guarantorOccupation">
+            <div class="error-msg">Please enter an occupation.</div>
+          </div>
+        </div>
+
+        <div class="field" data-field="guarantorOfficeAddress">
+          <label for="guarantorOfficeAddress">Office/Work Address</label>
+          <textarea id="guarantorOfficeAddress" name="guarantorOfficeAddress"></textarea>
+          <div class="error-msg">Please enter an office/work address.</div>
+        </div>
+
+        <div class="field" data-field="guarantorAddress">
+          <label for="guarantorAddress">Residential Address</label>
+          <textarea id="guarantorAddress" name="guarantorAddress"></textarea>
+          <div class="error-msg">Please enter a residential address.</div>
         </div>
       </div>
 
@@ -460,9 +574,7 @@
   </div>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzAcYsTxCD0FRLSS1-t1VkwfVD4aoK2num41qWXRdQomi_5OuXxHPDxQyl2kGdotDU/exec";
-
-  // Generate floating gold particles for ambient motion
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDiPwc00pS-ARE7OJNiTXvPXELC1S6xFFfUkv3urw99Ht2SBHGySepRqlOdbpIZYcY/exec";
   (function initParticles() {
     const container = document.getElementById('particles');
     const count = window.innerWidth < 480 ? 12 : 22;
@@ -485,15 +597,28 @@
   const thanksScreen = document.getElementById('thanksScreen');
 
   const phonePattern = /^[+]?[\d\s-]{7,15}$/;
+  const notEmpty = v => v.trim().length > 1;
 
   const validators = {
-    staffName: v => v.trim().length > 1,
+    staffName: notEmpty,
     staffPhone: v => phonePattern.test(v.trim()),
     staffAddress: v => v.trim().length > 3,
-    staffOccupation: v => v.trim().length > 1,
-    kinName: v => v.trim().length > 1,
+    dateOfBirth: v => v.trim().length > 0,
+    gender: v => v.trim().length > 0,
+    maritalStatus: v => v.trim().length > 0,
+    jobTitle: notEmpty,
+    employmentDate: notEmpty,
+    branchLocation: notEmpty,
+    highestQualification: notEmpty,
+    kinName: notEmpty,
     kinPhone: v => phonePattern.test(v.trim()),
+    kinRelationship: notEmpty,
     kinAddress: v => v.trim().length > 3,
+    guarantorName: notEmpty,
+    guarantorPhone: v => phonePattern.test(v.trim()),
+    guarantorOccupation: notEmpty,
+    guarantorOfficeAddress: v => v.trim().length > 3,
+    guarantorAddress: v => v.trim().length > 3,
   };
 
   function validateField(name) {
@@ -515,6 +640,10 @@
       const fieldEl = form.querySelector(`[data-field="${name}"]`);
       if (fieldEl.classList.contains('has-error')) validateField(name);
     });
+    form.elements[name].addEventListener('change', () => {
+      const fieldEl = form.querySelector(`[data-field="${name}"]`);
+      if (fieldEl.classList.contains('has-error')) validateField(name);
+    });
   });
 
   form.addEventListener('submit', async function (e) {
@@ -522,18 +651,15 @@
 
     if (!validateAll()) {
       statusNote.textContent = 'Please fix the highlighted fields before submitting.';
+      const firstError = form.querySelector('.has-error');
+      if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
 
-    const payload = {
-      staffName: form.staffName.value.trim(),
-      staffPhone: form.staffPhone.value.trim(),
-      staffAddress: form.staffAddress.value.trim(),
-      staffOccupation: form.staffOccupation.value.trim(),
-      kinName: form.kinName.value.trim(),
-      kinPhone: form.kinPhone.value.trim(),
-      kinAddress: form.kinAddress.value.trim(),
-    };
+    const payload = {};
+    Object.keys(validators).forEach(name => {
+      payload[name] = form.elements[name].value.trim();
+    });
 
     submitBtn.disabled = true;
     submitBtn.textContent = 'Submitting...';
@@ -543,8 +669,8 @@
       await fetch(SCRIPT_URL, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(payload).toString()
       });
 
       form.style.display = 'none';
